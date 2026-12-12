@@ -1,5 +1,5 @@
 import React, {useMemo, useState} from 'react';
-import {ArrowRight, ShieldCheck, Sparkles, Truck} from 'lucide-react';
+import {ArrowRight, ShieldCheck, Sparkles, Truck, X} from 'lucide-react';
 import {useStore} from '../context/StoreContext';
 import {
   IMG_FOOTWEAR,
@@ -14,6 +14,7 @@ import {SafeImage} from '../components/SafeImage';
 export const HomePage: React.FC = () => {
   const {categories, products, navigate, recentlyViewedIds, storeSettings} = useStore();
   const [activeTab, setActiveTab] = useState<'new' | 'best' | 'offers'>('new');
+  const [showWelcomeBanner, setShowWelcomeBanner] = useState(true);
 
   const curatedProducts = useMemo(() => {
     if (activeTab === 'new') {
@@ -35,6 +36,32 @@ export const HomePage: React.FC = () => {
 
   return (
     <main className="bg-[#000000] text-white">
+      {/* Top Homepage Announcement Bar (Black & Gold) */}
+      {showWelcomeBanner && (
+        <section
+          aria-label="Store Announcement"
+          className="relative w-full bg-gradient-to-r from-[#000000] via-[#141008] to-[#000000] border-b border-[#D4AF37]/45 text-[#E8C76A]"
+        >
+          <div className="max-w-[1440px] mx-auto px-10 sm:px-12 py-2.5 sm:py-3 flex items-center justify-center relative min-h-[40px]">
+            <div className="flex items-center justify-center gap-4 text-center">
+              <span aria-hidden="true" className="hidden md:block w-8 h-px bg-[#D4AF37]/55 shrink-0" />
+              <p className="text-xs sm:text-[13px] font-medium tracking-[0.06em] sm:tracking-[0.12em] leading-snug text-[#F0D37D] text-balance">
+                Welcome to Sarib Outlet Store – Premium Fashion at Affordable Prices!
+              </p>
+              <span aria-hidden="true" className="hidden md:block w-8 h-px bg-[#D4AF37]/55 shrink-0" />
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowWelcomeBanner(false)}
+              aria-label="Dismiss announcement"
+              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#D4AF37]/75 hover:text-[#F5DC8E] transition-colors cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </section>
+      )}
+
       {/* 1. Full-Width Hero Section */}
       <section className="relative min-h-[78vh] lg:min-h-[86vh] w-full overflow-hidden flex items-end bg-[#000000]">
         <video
