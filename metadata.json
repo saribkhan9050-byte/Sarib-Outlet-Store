@@ -1,0 +1,6 @@
+{
+  "name": "KAZAR — Modern Luxury Fashion & Footwear",
+  "description": "Contemporary luxury fashion house offering refined sweaters, hoodies, tailored shirts, pants, trousers, and handcrafted footwear across Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
