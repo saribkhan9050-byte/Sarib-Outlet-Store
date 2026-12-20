@@ -15,7 +15,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   whatsappNumber: '03415940366',
   secondaryWhatsappNumber: '03212170046',
   bankTransferDetails:
-    'SO Store · HBL Bank · IBAN: PK88NBPA1429004518559229',
+    'SO Store · NBP Bank · IBAN: PK88NBPA1429004518559229',
   onlinePaymentEnabled: true,
 };
 

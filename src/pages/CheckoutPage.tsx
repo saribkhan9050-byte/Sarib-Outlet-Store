@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {CheckCircle2, Lock, MessageCircle, Tag} from 'lucide-react';
 import {useStore} from '../context/StoreContext';
 import type {Coupon, PaymentMethod} from '../types';
-import {formatPkr, isValidPakistaniPhone, PAKISTAN_CITIES, toWhatsAppDigits} from '../utils/format';
+import {formatPkr, isValidPakistaniPhone, toWhatsAppDigits} from '../utils/format';
 import {SafeImage} from '../components/SafeImage';
 
 export const CheckoutPage: React.FC = () => {
@@ -22,7 +22,7 @@ export const CheckoutPage: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [address, setAddress] = useState('');
-  const [city, setCity] = useState('Lahore');
+  const [city, setCity] = useState('');
   const [postalCode, setPostalCode] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('Cash on Delivery');
   const [onlineChannel, setOnlineChannel] = useState<'JazzCash' | 'EasyPaisa' | 'Card'>('JazzCash');
@@ -50,7 +50,7 @@ export const CheckoutPage: React.FC = () => {
       const firstAddr = privateProfile?.savedAddresses?.[0];
       if (firstAddr) {
         setAddress((prev) => prev || firstAddr.address);
-        setCity(firstAddr.city || 'Lahore');
+        setCity((prev) => prev || firstAddr.city || '');
         setPostalCode((prev) => prev || firstAddr.postalCode);
       }
     }
@@ -87,6 +87,12 @@ export const CheckoutPage: React.FC = () => {
       return;
     }
 
+    const trimmedCity = city.trim();
+    if (trimmedCity.length < 2) {
+      setErrorMsg('Please enter your city name.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       const result = await placeOrder({
@@ -94,7 +100,7 @@ export const CheckoutPage: React.FC = () => {
         phone,
         email,
         address,
-        city,
+        city: trimmedCity,
         postalCode,
         paymentMethod,
         couponCode: appliedCoupon?.code || '',
@@ -103,7 +109,7 @@ export const CheckoutPage: React.FC = () => {
       setConfirmedOrder({
         orderNumber: result.orderNumber,
         totalPkr,
-        city,
+        city: trimmedCity,
         paymentMethod,
         onlineChannel: paymentMethod === 'Online Payment' ? onlineChannel : undefined,
         paymentRef: paymentMethod === 'Online Payment' ? paymentRef.trim() : undefined,
@@ -349,26 +355,24 @@ export const CheckoutPage: React.FC = () => {
                   <label className="block text-xs uppercase tracking-[0.14em] text-[#A3A3A3] mb-1.5">
                     City (Pakistan) *
                   </label>
-                  <select
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    className="w-full border border-white/20 px-3.5 py-3 text-sm bg-[#111111] text-white focus:outline-none focus:border-white"
-                  >
-                    {PAKISTAN_CITIES.map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs uppercase tracking-[0.14em] text-[#A3A3A3] mb-1.5">
-                    Postal Code *
-                  </label>
                   <input
                     type="text"
                     required
                     minLength={2}
+                    maxLength={80}
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    placeholder="Enter your city"
+                    className="w-full bg-[#111111] text-white border border-white/20 px-3.5 py-3 text-sm placeholder:text-[#737373] focus:outline-none focus:border-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-[0.14em] text-[#A3A3A3] mb-1.5">
+                    Postal Code (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={20}
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
                     placeholder="e.g., 54660"

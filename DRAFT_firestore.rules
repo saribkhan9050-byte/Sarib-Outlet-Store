@@ -120,7 +120,7 @@ service cloud.firestore {
         && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
         && data.address is string && data.address.size() >= 5 && data.address.size() <= 400
         && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
-        && data.postalCode is string && data.postalCode.size() >= 2 && data.postalCode.size() <= 20
+        && data.postalCode is string && data.postalCode.size() <= 20
         && data.paymentMethod in ['Cash on Delivery', 'Bank Transfer', 'Online Payment']
         && data.items is list && data.items.size() >= 1 && data.items.size() <= 30 && data.items[0] is map
         && data.subtotalPkr is number && data.subtotalPkr >= 0 && data.subtotalPkr <= 50000000

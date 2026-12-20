@@ -3,7 +3,7 @@ import {LogOut, MapPin, Package, Plus, Shield, Trash2, User as UserIcon} from 'l
 import {useStore} from '../context/StoreContext';
 import type {SavedAddress} from '../types';
 import {ProductCard} from '../components/ProductCard';
-import {formatPkr, PAKISTAN_CITIES} from '../utils/format';
+import {formatPkr} from '../utils/format';
 
 export const AccountPage: React.FC = () => {
   const {
@@ -31,7 +31,7 @@ export const AccountPage: React.FC = () => {
   const [newRecipient, setNewRecipient] = useState('');
   const [newPhone, setNewPhone] = useState('');
   const [newStreet, setNewStreet] = useState('');
-  const [newCity, setNewCity] = useState('Lahore');
+  const [newCity, setNewCity] = useState('');
   const [newPostal, setNewPostal] = useState('');
 
   useEffect(() => {
@@ -64,7 +64,7 @@ export const AccountPage: React.FC = () => {
       recipientName: newRecipient.trim(),
       phone: newPhone.trim(),
       address: newStreet.trim(),
-      city: newCity,
+      city: newCity.trim(),
       postalCode: newPostal.trim(),
     };
     const next = [...addresses, added].slice(0, 10);
@@ -75,6 +75,7 @@ export const AccountPage: React.FC = () => {
       setNewRecipient('');
       setNewPhone('');
       setNewStreet('');
+      setNewCity('');
       setNewPostal('');
     } finally {
       setSaving(false);
@@ -296,7 +297,7 @@ export const AccountPage: React.FC = () => {
                       <p className="font-semibold text-white">{addr.recipientName}</p>
                       <p className="text-[#A3A3A3]">{addr.address}</p>
                       <p className="text-[#A3A3A3]">
-                        {addr.city}, {addr.postalCode} · {addr.phone}
+                        {addr.city}{addr.postalCode ? `, ${addr.postalCode}` : ''} · {addr.phone}
                       </p>
                     </div>
                     <button
@@ -354,23 +355,22 @@ export const AccountPage: React.FC = () => {
                 className="w-full bg-[#111111] border border-white/20 px-3 py-2.5 text-sm text-white placeholder:text-[#737373] focus:outline-none focus:border-white"
               />
               <div className="grid grid-cols-2 gap-3">
-                <select
-                  value={newCity}
-                  onChange={(e) => setNewCity(e.target.value)}
-                  className="border border-white/20 px-3 py-2.5 text-sm bg-[#111111] text-white focus:outline-none focus:border-white"
-                >
-                  {PAKISTAN_CITIES.map((c) => (
-                    <option key={c} value={c} className="bg-[#111111] text-white">
-                      {c}
-                    </option>
-                  ))}
-                </select>
                 <input
                   type="text"
                   required
+                  minLength={2}
+                  maxLength={80}
+                  value={newCity}
+                  onChange={(e) => setNewCity(e.target.value)}
+                  placeholder="City"
+                  className="bg-[#111111] border border-white/20 px-3 py-2.5 text-sm text-white placeholder:text-[#737373] focus:outline-none focus:border-white"
+                />
+                <input
+                  type="text"
+                  maxLength={20}
                   value={newPostal}
                   onChange={(e) => setNewPostal(e.target.value)}
-                  placeholder="Postal Code"
+                  placeholder="Postal Code (Optional)"
                   className="bg-[#111111] border border-white/20 px-3 py-2.5 text-sm text-white placeholder:text-[#737373] focus:outline-none focus:border-white"
                 />
               </div>

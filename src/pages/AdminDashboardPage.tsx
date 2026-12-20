@@ -868,7 +868,7 @@ export const AdminDashboardPage: React.FC = () => {
                         {ord.customerName} · {ord.phone} · {ord.city}
                       </p>
                       <p className="text-xs text-[#A3A3A3]">
-                        {ord.address}, {ord.postalCode} · {ord.paymentMethod}
+                        {ord.address}{ord.postalCode ? `, ${ord.postalCode}` : ''} · {ord.paymentMethod}
                       </p>
                     </div>
                     <div className="flex items-center gap-4">

@@ -269,7 +269,8 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
               .replace(/KAZAR Atelier Pvt Ltd/gi, 'SO Store')
               .replace(/KAZAR/gi, 'SO Store')
               .replace(/SARIB Outlet Store/gi, 'SO Store')
-              .replace(/Meezan Bank/gi, 'HBL Bank')
+              .replace(/Meezan Bank/gi, 'NBP Bank')
+              .replace(/HBL Bank/gi, 'NBP Bank')
               .replace(/PK42MEZN0002810104928172/gi, 'PK88NBPA1429004518559229'),
             onlinePaymentEnabled: adminDisabled ? Boolean(data.onlinePaymentEnabled) : true,
           });
@@ -481,6 +482,7 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
           const details = String(data.bankTransferDetails || '');
           const needsBankSync =
             details.includes('Meezan') ||
+            details.includes('HBL') ||
             details.includes('PK42MEZN0002810104928172') ||
             details.includes('SARIB Outlet Store');
           const needsOnlinePaySync =
