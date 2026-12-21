@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {Mail, MessageCircle, Phone} from 'lucide-react';
 import {useStore} from '../context/StoreContext';
-import {HERO_IMAGE, IMG_SHIRTS} from '../data/seedCatalog';
+import {IMG_SHIRTS} from '../data/seedCatalog';
 import {SafeImage} from '../components/SafeImage';
 import {toWhatsAppDigits} from '../utils/format';
 
@@ -35,8 +35,23 @@ export const AboutPage: React.FC = () => {
               Explore the Archive
             </button>
           </div>
-          <div className="lg:col-span-6 aspect-[4/3] overflow-hidden bg-[#1A1A1A] border border-white/10">
-            <SafeImage src={HERO_IMAGE} alt="SO Store Editorial" className="w-full h-full object-cover" />
+          <div className="lg:col-span-6 flex justify-center lg:justify-end">
+            <div className="w-full max-w-[360px] aspect-[9/16] overflow-hidden bg-[#000000] border border-white/10">
+              <video
+                src="/assets/aistudio/WhatsApp_Video_2026-12-21_at_9.29.43_AM_827d3f8d.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                disablePictureInPicture
+                disableRemotePlayback
+                controlsList="nodownload noplaybackrate nofullscreen noremoteplayback"
+                preload="auto"
+                onContextMenu={(e) => e.preventDefault()}
+                aria-label="Sarib Outlet Store garment craftsmanship video"
+                className="w-full h-full object-contain bg-[#000000] pointer-events-none select-none"
+              />
+            </div>
           </div>
         </div>
       </section>
