@@ -12,13 +12,21 @@ export const AboutPage: React.FC = () => {
       <section className="bg-[#111111] border-b border-white/10 text-white py-20 px-4 sm:px-8">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#A3A3A3]">Our Heritage</p>
             <h1 className="font-display text-4xl sm:text-6xl font-medium leading-tight">
-              Tailored Architectural Restraint
+              Our Story
             </h1>
-            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-              Founded in Lahore, SO Store bridges centuries-old South Asian textile mastery with contemporary minimalist tailoring. Every collection pairs custom-milled heavyweight organic cotton, Mongolian cashmere blends, and full-grain calfskin crafted to endure across seasons.
-            </p>
+            <div className="space-y-4 text-sm sm:text-base text-white/75 leading-relaxed">
+              <p>Welcome to Sarib Outlet Store, where quality meets style.</p>
+              <p>
+                Rooted in the rich textile heritage of Faisalabad, Pakistan, we believe that great clothing starts with great quality. Our products are carefully crafted with attention to fabric quality, comfort, and detail.
+              </p>
+              <p>
+                Faisalabad, known as the textile hub of Pakistan, is at the heart of our clothing journey. We bring you quality clothing inspired by our local manufacturing heritage and designed to meet modern fashion standards.
+              </p>
+              <p>
+                From stylish hoodies and sweaters to shirts, trousers, pants, and shoes, our goal is to make premium fashion accessible to everyone.
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => navigate('/shop')}
@@ -33,26 +41,19 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-20 grid grid-cols-1 md:grid-cols-3 gap-8">
-        {[
-          {
-            title: '01. Textile Provenance',
-            body: 'From long-staple Pakistani ring-spun cotton to two-ply Giza poplin and European flax linen, every bolt is weight-tested for structure and drape.',
-          },
-          {
-            title: '02. Small-Batch Precision',
-            body: 'We release numbered capsule runs rather than disposable fast-fashion cycles, ensuring reinforced seams and natural horn or mother-of-pearl hardware.',
-          },
-          {
-            title: '03. Nationwide Care',
-            body: 'Direct Cash on Delivery dispatch across Karachi, Lahore, Islamabad, and 150+ cities with hassle-free 14-day exchanges.',
-          },
-        ].map((item) => (
-          <div key={item.title} className="bg-[#141414] border border-white/10 p-7 space-y-3">
-            <h2 className="font-display text-2xl font-medium text-white">{item.title}</h2>
-            <p className="text-sm text-[#A3A3A3] leading-relaxed">{item.body}</p>
-          </div>
-        ))}
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-20 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="bg-[#141414] border border-white/10 p-7 sm:p-9 space-y-3">
+          <h2 className="font-display text-2xl sm:text-3xl font-medium text-white">Our Mission</h2>
+          <p className="text-sm sm:text-base text-[#A3A3A3] leading-relaxed">
+            To deliver quality clothing, timeless style, and great value while building a brand our customers can trust.
+          </p>
+        </div>
+        <div className="bg-[#141414] border border-white/10 p-7 sm:p-9 space-y-3">
+          <h2 className="font-display text-2xl sm:text-3xl font-medium text-white">Our Promise</h2>
+          <p className="text-sm sm:text-base text-[#A3A3A3] leading-relaxed">
+            Quality you can feel. Style you can trust.
+          </p>
+        </div>
       </section>
 
       <section className="max-w-[1200px] mx-auto px-4 sm:px-8 pb-20">
