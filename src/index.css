@@ -45,3 +45,391 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   MOBILE-ONLY RESPONSIVENESS FIXES (<= 767px)
+   Desktop and laptop layouts (>= 768px) are completely untouched.
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* Prevent horizontal scrolling while preserving sticky header */
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  main,
+  section,
+  article,
+  header,
+  footer,
+  aside,
+  form {
+    max-width: 100%;
+  }
+
+  /* Keep media, forms, and flex/grid children inside viewport */
+  img,
+  video,
+  svg,
+  iframe,
+  canvas,
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+
+  main div,
+  main section,
+  main article,
+  main aside,
+  main form,
+  header div,
+  footer div,
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+
+  /* Safe wrapping for long strings (emails, IBANs, order numbers, URLs) */
+  p,
+  a,
+  li,
+  h1,
+  h2,
+  h3,
+  h4,
+  label,
+  main label span {
+    overflow-wrap: anywhere;
+  }
+
+  /* Tables and code blocks scroll internally if needed */
+  table,
+  pre {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Footer fixed-width currency line (was w-[366px] causing overflow on phones) */
+  footer p.w-\[366px\] {
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Keep WhatsApp menu and toast safely inside mobile screen */
+  div[role="menu"][aria-label="WhatsApp contact numbers"] {
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  div[role="status"] {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    max-width: calc(100vw - 1.5rem);
+  }
+}
+
+@media (max-width: 639px) {
+  /* Header & top announcement bar */
+  header .h-8 {
+    padding-left: 0.75rem;
+    padding-right: 0.5rem;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  header .h-\[68px\] {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  header .h-\[68px\] > div:first-child {
+    gap: 0.375rem;
+  }
+
+  header .h-\[68px\] > div:last-child {
+    gap: 0.125rem;
+  }
+
+  /* Footer spacing & newsletter form */
+  footer > div:first-child {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    gap: 2rem;
+  }
+
+  footer form > div {
+    flex-wrap: wrap;
+  }
+
+  footer form input {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 160px;
+  }
+
+  footer form button {
+    flex: 0 0 auto;
+  }
+
+  /* Homepage gold announcement bar */
+  section[aria-label="Store Announcement"] > div {
+    padding-left: 2.25rem;
+    padding-right: 2.5rem;
+  }
+
+  /* Homepage hero */
+  section.min-h-\[78vh\] {
+    min-height: 70svh;
+  }
+
+  section.min-h-\[78vh\] > div.relative.z-10 {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  section.min-h-\[78vh\] h1 {
+    font-size: clamp(1.9rem, 9vw, 2.5rem);
+    line-height: 1.08;
+  }
+
+  /* Category cards overlay */
+  div.group.relative.aspect-\[4\/3\] > div.absolute.inset-x-0.bottom-0 {
+    padding: 1rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  div.group.relative.aspect-\[4\/3\] h3 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  div.group.relative.aspect-\[4\/3\] span.whitespace-nowrap {
+    padding: 0.45rem 0.75rem;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  /* Featured Releases tabs: fit viewport width with smooth internal scroll if narrow */
+  main div.inline-flex.self-start {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  main div.inline-flex.self-start::-webkit-scrollbar {
+    display: none;
+  }
+
+  main div.inline-flex.self-start > button {
+    flex: 1 0 auto;
+    padding: 0.5rem 0.65rem;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  /* Editorial split card & 3-column metrics strip */
+  main div.lg\:col-span-6.p-8 {
+    padding: 1.25rem;
+    gap: 1.5rem;
+  }
+
+  main div.lg\:col-span-6.p-8 h2 {
+    font-size: 2rem;
+  }
+
+  main div.grid.grid-cols-3.gap-4.py-6 {
+    gap: 0.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  main div.grid.grid-cols-3.gap-4.py-6 p.font-display {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  /* Product cards */
+  article.group > div:last-child {
+    padding: 0.875rem;
+  }
+
+  article.group .flex.items-center.justify-between.gap-2 {
+    flex-wrap: wrap;
+    row-gap: 0.375rem;
+  }
+
+  article.group .flex.items-baseline.justify-between.gap-2 {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  article.group button.sm\:hidden {
+    padding: 0.45rem 0.75rem;
+  }
+
+  /* Cart page header & item rows */
+  main div.border-b.pb-6.flex.items-end.justify-between {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  main .min-w-\[100px\] {
+    min-width: 0;
+  }
+
+  main div.p-6.flex.flex-col.gap-6 {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  main div.flex.items-center.gap-6.self-end {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  /* Checkout page cards & online payment channel selector */
+  main section.bg-\[\#141414\].p-6 {
+    padding: 1.125rem;
+  }
+
+  main div.grid.grid-cols-3.gap-2 {
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  }
+
+  main div.grid.grid-cols-3.gap-2 > button {
+    padding: 0.625rem 0.5rem;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    white-space: normal;
+  }
+
+  /* Product Detail Page breadcrumb, thumbnails & technical SVG */
+  main > div.pt-6.pb-4.flex.items-center.gap-2 {
+    flex-wrap: wrap;
+  }
+
+  main svg[viewBox="0 0 280 280"] {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+  }
+
+  main div.grid.grid-cols-4.gap-3 {
+    gap: 0.375rem;
+  }
+
+  main div.grid.grid-cols-4.gap-3 > button {
+    padding: 0.25rem;
+  }
+
+  /* Account & Admin dashboard tabs and 3-column form rows */
+  main div.flex.flex-wrap.gap-2.border-b.pb-4 > button {
+    white-space: normal;
+    text-align: center;
+    padding: 0.5rem 0.75rem;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    max-width: 100%;
+  }
+
+  main div.grid.grid-cols-3.gap-3 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Contact buttons & About Us video container */
+  main a[href^="https://wa.me/"] {
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  main div.max-w-\[360px\].aspect-\[9\/16\] {
+    max-width: 100%;
+  }
+
+  /* Modals & Cart Drawer */
+  div[role="dialog"] > div.relative.max-w-md {
+    max-width: 100vw;
+  }
+
+  div[role="dialog"] > div.max-w-3xl {
+    max-width: calc(100vw - 1rem);
+  }
+
+  div[role="dialog"] > div.max-w-3xl > div.p-6 {
+    padding: 1.25rem;
+  }
+
+  /* Floating WhatsApp button safe inset */
+  a[aria-label="what'sApp contact"],
+  div.fixed.bottom-\[76px\].right-5 {
+    right: 0.75rem;
+    bottom: 4.25rem;
+  }
+
+  /* Prevent oversized horizontal padding inside empty states */
+  main div.p-14,
+  main div.p-12 {
+    padding: 1.75rem 1rem;
+  }
+}
+
+@media (max-width: 399px) {
+  /* Extra-narrow phones (320px - 399px) */
+  header .h-\[68px\] {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    gap: 0.25rem;
+  }
+
+  header .h-\[68px\] button.w-10.h-10 {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  header .h-\[68px\] span.h-12.w-12 {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  footer form button {
+    width: 100%;
+  }
+
+  section.min-h-\[78vh\] .flex.flex-wrap.items-center.gap-4.pt-2 > button {
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  main div.grid.grid-cols-3.gap-2 {
+    grid-template-columns: 1fr;
+  }
+
+  main div.grid.grid-cols-3.gap-4.py-6 p.font-display {
+    font-size: 1.1rem;
+  }
+
+  main div.grid.grid-cols-2.gap-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
