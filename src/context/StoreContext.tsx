@@ -263,12 +263,15 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
             promoOfferText: (data.promoOfferText || '')
               .replace(/KAZAR15/gi, 'SARIB15')
               .replace(/KAZAR/gi, 'SO Store')
-              .replace(/SARIB Outlet Store/gi, 'SO Store'),
+              .replace(/SARIB Outlet Store/gi, 'SO Store')
+              .replace(/Winter Archive/gi, 'All-Season Collection'),
             bankTransferDetails: (data.bankTransferDetails || '')
               .replace(' · Branch: Gulberg III, Lahore', '')
-              .replace(/KAZAR Atelier Pvt Ltd/gi, 'SO Store')
-              .replace(/KAZAR/gi, 'SO Store')
-              .replace(/SARIB Outlet Store/gi, 'SO Store')
+              .replace(/KAZAR Atelier Pvt Ltd/gi, 'MUHAMMAD SARIB')
+              .replace(/KAZAR/gi, 'MUHAMMAD SARIB')
+              .replace(/SARIB Outlet Store/gi, 'MUHAMMAD SARIB')
+              .replace(/SO Store/gi, 'MUHAMMAD SARIB')
+              .replace(/Muhammad Sarib/g, 'MUHAMMAD SARIB')
               .replace(/Meezan Bank/gi, 'NBP Bank')
               .replace(/HBL Bank/gi, 'NBP Bank')
               .replace(/PK42MEZN0002810104928172/gi, 'PK88NBPA1429004518559229'),
@@ -484,7 +487,9 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
             details.includes('Meezan') ||
             details.includes('HBL') ||
             details.includes('PK42MEZN0002810104928172') ||
-            details.includes('SARIB Outlet Store');
+            details.includes('SARIB Outlet Store') ||
+            details.includes('SO Store') ||
+            details.includes('Muhammad Sarib');
           const needsOnlinePaySync =
             !data.onlinePaymentEnabled &&
             localStorage.getItem('sarib_online_pay_v2') !== '1';

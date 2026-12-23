@@ -45,7 +45,7 @@ export const HomePage: React.FC = () => {
           <div className="max-w-[1440px] mx-auto px-10 sm:px-12 py-2.5 sm:py-3 flex items-center justify-center relative min-h-[40px]">
             <div className="flex items-center justify-center gap-4 text-center">
               <span aria-hidden="true" className="hidden md:block w-8 h-px bg-[#D4AF37]/55 shrink-0" />
-              <p className="text-xs sm:text-[13px] font-medium tracking-[0.06em] sm:tracking-[0.12em] leading-snug text-[#F0D37D] text-balance">
+              <p className="text-xs sm:text-[13px] font-bold not-italic no-underline font-[system-ui] tracking-[0.06em] sm:tracking-[0.12em] leading-snug text-[#F0D37D] text-balance">
                 Welcome to Sarib Outlet Store – Premium Fashion at Affordable Prices!
               </p>
               <span aria-hidden="true" className="hidden md:block w-8 h-px bg-[#D4AF37]/55 shrink-0" />
@@ -87,7 +87,7 @@ export const HomePage: React.FC = () => {
               />
             </div>
             <p className="text-xs uppercase tracking-[0.26em] text-[#D4D4D4] font-medium">
-              Winter Archive 2026 · Pakistan
+              All-Season Collection 2026 · Pakistan
             </p>
             <h1 className="font-display text-4xl sm:text-6xl lg:text-[68px] font-medium tracking-[0.04em] leading-[1.05] text-balance pr-0 -mb-[1px]!">
               STYLE THAT DEFINES YOU
@@ -120,15 +120,15 @@ export const HomePage: React.FC = () => {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs tracking-[0.12em] uppercase">
           <div className="flex items-center gap-3">
             <Truck className="w-4 h-4 text-[#D4D4D4] shrink-0" />
-            <span>Free Delivery Above PKR {storeSettings.freeShippingThresholdPkr.toLocaleString()}</span>
+            <span className="font-['Times_New_Roman']">Free Delivery Above PKR {storeSettings.freeShippingThresholdPkr.toLocaleString()}</span>
           </div>
           <div className="flex items-center gap-3 md:justify-center">
             <ShieldCheck className="w-4 h-4 text-[#D4D4D4] shrink-0" />
-            <span>Cash on Delivery &amp; 14-Day Seamless Exchange</span>
+            <span className="font-['Times_New_Roman']">Cash on Delivery &amp; 14-Day Seamless Exchange</span>
           </div>
           <div className="flex items-center gap-3 md:justify-end">
             <Sparkles className="w-4 h-4 text-[#D4D4D4] shrink-0" />
-            <span>Fine Merino, 500gsm Cotton &amp; Calfskin Craft</span>
+            <span className="font-['Times_New_Roman']">Fine Merino, 500gsm Cotton &amp; Calfskin Craft</span>
           </div>
         </div>
       </section>

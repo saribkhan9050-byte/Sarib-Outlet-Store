@@ -36,7 +36,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({mode, categorySlug}) =>
     }
     if (mode === 'new-arrivals') {
       return {
-        kicker: 'Winter Archive 2026',
+        kicker: 'All-Season Collection 2026',
         title: 'New Arrivals',
         desc: 'Freshly tailored silhouettes, heavyweight fleece, and hand-lasted leather footwear.',
       };

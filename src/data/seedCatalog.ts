@@ -11,11 +11,11 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   freeShippingThresholdPkr: 12000,
   standardShippingPkr: 350,
   announcementText: 'Complimentary Express Delivery across Pakistan on orders above PKR 12,000',
-  promoOfferText: 'Winter Archive 2026 Now Live — Enjoy 15% Off with code SARIB15',
+  promoOfferText: 'All-Season Collection 2026 Now Live — Enjoy 15% Off with code SARIB15',
   whatsappNumber: '03415940366',
   secondaryWhatsappNumber: '03212170046',
   bankTransferDetails:
-    'SO Store · NBP Bank · IBAN: PK88NBPA1429004518559229',
+    'MUHAMMAD SARIB · NBP Bank · IBAN: PK88NBPA1429004518559229',
   onlinePaymentEnabled: true,
 };
 
@@ -25,7 +25,7 @@ export const DEFAULT_COUPONS: Coupon[] = [
     discountPercent: 15,
     minOrderPkr: 8000,
     isActive: true,
-    expiresLabel: 'Winter Archive Seasonal Offer',
+    expiresLabel: 'All-Season Collection Offer',
   },
   {
     code: 'WELCOME10',

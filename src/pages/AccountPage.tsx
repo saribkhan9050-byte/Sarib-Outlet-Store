@@ -258,7 +258,7 @@ export const AccountPage: React.FC = () => {
             </div>
             <div>
               <label className="block text-xs uppercase tracking-[0.14em] text-[#A3A3A3] mb-1.5">
-                Pakistani Phone Number
+                Phone Number:
               </label>
               <input
                 type="tel"

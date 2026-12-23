@@ -36,7 +36,7 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-40 bg-[#000000] text-white border-b border-white/15">
       {/* Slim Dismissible Announcement Bar (<= 36px) */}
       {!bannerDismissed && (
-        <div className="bg-[#121212] text-white/85 border-b border-white/10 px-4 h-8 flex items-center justify-between text-[11px] tracking-[0.12em]">
+        <div className="bg-[#121212] text-white/85 border-b border-white/10 px-4 h-8 flex items-center justify-between text-[11px] tracking-[0.12em] font-[Arial]">
           <button
             type="button"
             onClick={() => setOfferIndex((i) => (i + 1) % announcements.length)}
