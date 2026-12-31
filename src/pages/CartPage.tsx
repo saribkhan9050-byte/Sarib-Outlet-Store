@@ -35,7 +35,7 @@ export const CartPage: React.FC = () => {
             <ShoppingBag className="w-10 h-10 mx-auto text-[#A3A3A3]" strokeWidth={1.25} />
             <h2 className="font-display text-3xl">Your shopping bag is empty</h2>
             <p className="text-sm text-[#A3A3A3]">
-              Add knitwear, hoodies, tailored shirts, trousers, or footwear to begin checkout.
+              Add jackets, hoodies, tailored shirts, or pants to begin checkout.
             </p>
             <button
               type="button"

@@ -69,7 +69,7 @@ export const CartDrawer: React.FC = () => {
               <ShoppingBag className="w-10 h-10 text-[#A3A3A3]" strokeWidth={1.25} />
               <div className="space-y-1">
                 <p className="font-display text-2xl text-white">Your bag is empty</p>
-                <p className="text-sm text-[#A3A3A3]">Explore our winter knitwear, tailored shirts, and footwear.</p>
+                <p className="text-sm text-[#A3A3A3]">Explore our jackets, hoodies, tailored shirts, and pants.</p>
               </div>
               <button
                 type="button"

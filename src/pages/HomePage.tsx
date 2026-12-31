@@ -2,11 +2,10 @@ import React, {useMemo, useState} from 'react';
 import {ArrowRight, ShieldCheck, Sparkles, Truck, X} from 'lucide-react';
 import {useStore} from '../context/StoreContext';
 import {
-  IMG_FOOTWEAR,
   IMG_HOODIES,
-  IMG_PANTS_TROUSERS,
+  IMG_PANTS,
   IMG_SHIRTS,
-  IMG_SWEATERS,
+  IMG_JACKETS,
 } from '../data/seedCatalog';
 import {ProductCard} from '../components/ProductCard';
 import {SafeImage} from '../components/SafeImage';
@@ -40,21 +39,21 @@ export const HomePage: React.FC = () => {
       {showWelcomeBanner && (
         <section
           aria-label="Store Announcement"
-          className="relative w-full bg-gradient-to-r from-[#000000] via-[#141008] to-[#000000] border-b border-[#D4AF37]/45 text-[#E8C76A]"
+          className="relative w-full bg-gradient-to-r from-[#000000] via-[#141414] to-[#000000] border-b border-[#D9D9D9]/30 text-[#D9D9D9]"
         >
           <div className="max-w-[1440px] mx-auto px-10 sm:px-12 py-2.5 sm:py-3 flex items-center justify-center relative min-h-[40px]">
             <div className="flex items-center justify-center gap-4 text-center">
-              <span aria-hidden="true" className="hidden md:block w-8 h-px bg-[#D4AF37]/55 shrink-0" />
-              <p className="text-xs sm:text-[13px] font-bold not-italic no-underline font-[system-ui] tracking-[0.06em] sm:tracking-[0.12em] leading-snug text-[#F0D37D] text-balance">
-                Welcome to Sarib Outlet Store – Premium Fashion at Affordable Prices!
+              <span aria-hidden="true" className="hidden md:block w-8 h-px bg-[#D9D9D9]/45 shrink-0" />
+              <p className="text-xs sm:text-[13px] font-bold not-italic no-underline font-[Arial] tracking-[0.06em] sm:tracking-[0.12em] leading-snug text-[#E5E5E5] text-balance">
+                Welcome to SO STORE – Premium Fashion at Affordable Prices!
               </p>
-              <span aria-hidden="true" className="hidden md:block w-8 h-px bg-[#D4AF37]/55 shrink-0" />
+              <span aria-hidden="true" className="hidden md:block w-8 h-px bg-[#D9D9D9]/45 shrink-0" />
             </div>
             <button
               type="button"
               onClick={() => setShowWelcomeBanner(false)}
               aria-label="Dismiss announcement"
-              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#D4AF37]/75 hover:text-[#F5DC8E] transition-colors cursor-pointer"
+              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#D9D9D9]/70 hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -71,7 +70,7 @@ export const HomePage: React.FC = () => {
           muted
           playsInline
           preload="auto"
-          aria-label="SO Store showcase video"
+          aria-label="SO STORE showcase video"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         {/* Measured Contrast Scrim (>= 4.5:1 text legibility) */}
@@ -79,11 +78,11 @@ export const HomePage: React.FC = () => {
 
         <div className="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-8 py-14 sm:py-20">
           <div className="max-w-2xl space-y-6 text-white">
-            <div className="w-[116px] h-[148px] sm:w-[132px] sm:h-[168px] bg-[#000000] border border-white/25 shadow-2xl overflow-hidden flex items-center justify-center p-2">
+            <div className="w-[128px] h-[128px] sm:w-[148px] sm:h-[148px] bg-[#000000] border border-[#D9D9D9]/35 shadow-2xl overflow-hidden flex items-center justify-center p-1.5">
               <img
-                src="/assets/aistudio/WhatsApp_Image_2026-12-04_at_6.33.50_AM_c500153e.jpeg"
-                alt="SO Store Logo"
-                className="w-full h-full object-contain scale-[1.18]"
+                src="/assets/aistudio/2_9b6d70ca.png"
+                alt="SO STORE Logo"
+                className="w-full h-full object-contain"
               />
             </div>
             <p className="text-xs uppercase tracking-[0.26em] text-[#D4D4D4] font-medium">
@@ -99,14 +98,14 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/shop')}
-                className="px-8 py-4 bg-white text-[#000000] text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#D4D4D4] transition-colors cursor-pointer"
+                className="px-8 py-4 bg-[#D9D9D9] text-[#000000] text-xs font-semibold uppercase tracking-[0.2em] hover:bg-white transition-colors cursor-pointer"
               >
                 SHOP NOW
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/collections')}
-                className="px-8 py-4 border border-white/75 text-white text-xs font-semibold uppercase tracking-[0.2em] hover:bg-white hover:text-[#000000] transition-colors cursor-pointer"
+                className="px-8 py-4 border border-[#D9D9D9]/70 text-[#F2F2F2] text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#D9D9D9] hover:text-[#000000] transition-colors cursor-pointer"
               >
                 EXPLORE COLLECTION
               </button>
@@ -153,7 +152,7 @@ export const HomePage: React.FC = () => {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
           {categories.map((cat) => (
             <div
               key={cat.id}
@@ -237,7 +236,7 @@ export const HomePage: React.FC = () => {
                 Elevated Essentials Built for Longevity
               </h2>
               <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-lg">
-                From two-ply Egyptian Giza cotton poplin shirts to 500gsm brushed organic fleece and full-grain calfskin Chelsea boots, every SO Store garment is tailored in small runs with obsessive stitch precision.
+                From structured jackets and 500gsm brushed organic fleece hoodies to crisp Egyptian cotton shirts and tailored pants, every SO STORE garment is made in small runs with obsessive stitch precision.
               </p>
             </div>
 
@@ -276,8 +275,8 @@ export const HomePage: React.FC = () => {
 
           <div className="lg:col-span-6 min-h-[360px] relative bg-[#1C1C1C]">
             <SafeImage
-              src={IMG_FOOTWEAR}
-              alt="Hand-lasted SO Store calfskin Chelsea boots and court sneakers"
+              src={IMG_JACKETS}
+              alt="SO STORE tailored black zip jacket"
               className="w-full h-full object-cover lg:absolute lg:inset-0"
             />
           </div>
@@ -309,12 +308,12 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-[#A3A3A3] mb-1">
-                @k_a_z_a_r_outlet
+                @so_store
               </p>
-              <h2 className="font-display text-3xl font-medium text-white">Styled in Lahore, Karachi &amp; Islamabad</h2>
+              <h2 className="font-display text-3xl font-medium text-white">Styled in Faisalabad</h2>
             </div>
             <a
-              href="https://www.instagram.com/k_a_z_a_r_outlet?evlk=MWV1Ymk5dm95d2dvcw=="
+              href="https://www.instagram.com/so_store"
               target="_blank"
               rel="noreferrer"
               className="text-xs uppercase tracking-[0.16em] text-white underline underline-offset-4 hover:text-[#A3A3A3]"
@@ -322,13 +321,12 @@ export const HomePage: React.FC = () => {
               Follow on Instagram
             </a>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              {img: IMG_SWEATERS, label: 'Cashmere Knitwear', slug: 'sweaters'},
+              {img: IMG_JACKETS, label: 'Tailored Jackets', slug: 'jackets'},
               {img: IMG_HOODIES, label: '500gsm Fleece', slug: 'hoodies'},
               {img: IMG_SHIRTS, label: 'Egyptian Poplin', slug: 'shirts'},
-              {img: IMG_PANTS_TROUSERS, label: 'Pleated Tailoring', slug: 'trousers'},
-              {img: IMG_FOOTWEAR, label: 'Calfskin Footwear', slug: 'shoes'},
+              {img: IMG_PANTS, label: 'Tailored Pants', slug: 'pants'},
             ].map((look) => (
               <button
                 key={look.slug}

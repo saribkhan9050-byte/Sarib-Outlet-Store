@@ -4,12 +4,13 @@
   :root {
     color-scheme: dark;
     --bg-canvas: #000000;
-    --bg-stone: #141414;
-    --bg-obsidian: #0A0A0A;
-    --text-primary: #FFFFFF;
-    --text-muted: #A3A3A3;
-    --accent-silver: #D4D4D4;
-    --accent-charcoal: #262626;
+    --bg-stone: #111111;
+    --bg-obsidian: #080808;
+    --text-primary: #F2F2F2;
+    --text-muted: #A6A6A6;
+    --accent-silver: #D9D9D9;
+    --accent-charcoal: #222222;
+    --border-silver: rgba(217, 217, 217, 0.18);
   }
 
   html {

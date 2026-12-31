@@ -20,7 +20,7 @@ export function slugify(text: string): string {
 export function generateOrderNumber(): string {
   const year = new Date().getFullYear();
   const suffix = Math.floor(100000 + Math.random() * 900000);
-  return `KZR-${year}-${suffix}`;
+  return `SOS-${year}-${suffix}`;
 }
 
 export function isValidPakistaniPhone(phone: string): boolean {
@@ -39,7 +39,13 @@ export function sanitizeImageUrl(url: string | undefined): string {
   if (!url) return '';
   const trimmed = url.trim();
   if (
+    trimmed.includes('..')
+  ) {
+    return '';
+  }
+  if (
     trimmed.startsWith('/src/assets/') ||
+    trimmed.startsWith('/assets/') ||
     trimmed.startsWith('/uploads/') ||
     trimmed.startsWith('https://') ||
     trimmed.startsWith('http://')

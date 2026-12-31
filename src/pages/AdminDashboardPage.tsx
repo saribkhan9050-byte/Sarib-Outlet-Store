@@ -75,8 +75,8 @@ export const AdminDashboardPage: React.FC = () => {
   // Product Form State
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [pName, setPName] = useState('');
-  const [pCategory, setPCategory] = useState('sweaters');
-  const [pBrand, setPBrand] = useState('SO Store');
+  const [pCategory, setPCategory] = useState('jackets');
+  const [pBrand, setPBrand] = useState('SO STORE');
   const [pPrice, setPPrice] = useState(12500);
   const [pDiscount, setPDiscount] = useState(0);
   const [pStock, setPStock] = useState(20);
@@ -195,8 +195,8 @@ export const AdminDashboardPage: React.FC = () => {
   const resetProductForm = () => {
     setEditingProductId(null);
     setPName('');
-    setPCategory(effectiveCategories[0]?.slug || 'sweaters');
-    setPBrand('SO Store');
+    setPCategory(effectiveCategories[0]?.slug || 'jackets');
+    setPBrand('SO STORE');
     setPPrice(12500);
     setPDiscount(0);
     setPStock(20);
@@ -229,7 +229,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
-    const id = editingProductId || `kzr-${Date.now()}`;
+    const id = editingProductId || `sos-${Date.now()}`;
     const slug = slugify(pName) || id;
     const sizesArr = pSizes
       .split(',')
@@ -243,7 +243,7 @@ export const AdminDashboardPage: React.FC = () => {
       .slice(0, 12);
     const fallbackImg =
       effectiveCategories.find((c) => c.slug === pCategory)?.imageUrl ||
-      '/src/assets/images/cat_sweaters_knitwear_1796317011004.jpg';
+      '/assets/aistudio/Men_s___Boys_Jackets_2026___Trendy_Winter___Fall_Outerwear___Casual_Style_Inspo_73647a57.jpg';
     const imagesArr = pImages.length > 0 ? pImages.slice(0, 8) : [fallbackImg];
 
     const payload = {
@@ -251,7 +251,7 @@ export const AdminDashboardPage: React.FC = () => {
       name: pName.trim().slice(0, 140),
       slug,
       categorySlug: slugify(pCategory),
-      brand: pBrand.trim().slice(0, 80) || 'SO Store',
+      brand: pBrand.trim().slice(0, 80) || 'SO STORE',
       description: pDesc.trim().slice(0, 2500) || 'Tailored seasonal luxury garment.',
       fabricDetails: pFabric.trim().slice(0, 1000) || 'Premium natural fibers',
       pricePkr: Number(pPrice) || 0,
@@ -310,7 +310,7 @@ export const AdminDashboardPage: React.FC = () => {
         id,
         name: cName.trim().slice(0, 80),
         slug,
-        description: cDesc.trim().slice(0, 400) || `Explore ${cName} by SO Store.`,
+        description: cDesc.trim().slice(0, 400) || `Explore ${cName} by SO STORE.`,
         imageUrl:
           cImage.trim() || '/src/assets/images/hero_winter_mens_editorial_1796317890068.jpg',
         imagePosition: 'center center',
@@ -403,7 +403,7 @@ export const AdminDashboardPage: React.FC = () => {
           <ShieldAlert className="w-10 h-10 mx-auto text-[#D4D4D4]" strokeWidth={1.25} />
           <h1 className="font-display text-3xl font-medium">Authorized Administrator Access</h1>
           <p className="text-sm text-[#A3A3A3] leading-relaxed">
-            This management suite is strictly restricted to verified SO Store administrators.
+            This management suite is strictly restricted to verified SO STORE administrators.
           </p>
           {!user ? (
             <button
@@ -430,7 +430,7 @@ export const AdminDashboardPage: React.FC = () => {
         <div className="bg-[#141414] border border-white/15 text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">
-              SO Store Executive Suite
+              SO STORE Executive Suite
             </p>
             <h1 className="font-display text-3xl sm:text-4xl font-medium mt-1">
               Storefront Administration

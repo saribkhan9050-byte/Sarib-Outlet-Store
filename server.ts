@@ -179,7 +179,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SO Store storefront server running on http://0.0.0.0:${PORT}`);
+    console.log(`SO STORE storefront server running on http://0.0.0.0:${PORT}`);
   });
 }
 

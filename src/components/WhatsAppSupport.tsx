@@ -13,7 +13,7 @@ export const WhatsAppSupport: React.FC = () => {
     .filter((n, idx, arr) => Boolean(n) && arr.indexOf(n) === idx);
 
   const messageText = encodeURIComponent(
-    'Assalam-o-Alaikum SO Store, I would like assistance with sizing or placing an order.',
+    'Assalam-o-Alaikum SO STORE, I would like assistance with sizing or placing an order.',
   );
 
   useEffect(() => {

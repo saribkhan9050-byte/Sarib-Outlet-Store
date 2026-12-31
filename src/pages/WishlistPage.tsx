@@ -28,7 +28,7 @@ export const WishlistPage: React.FC = () => {
             <Heart className="w-10 h-10 mx-auto text-[#A3A3A3]" strokeWidth={1.25} />
             <h2 className="font-display text-3xl">Your wishlist is empty</h2>
             <p className="text-sm text-[#A3A3A3] max-w-md mx-auto">
-              Save sweaters, hoodies, tailored shirts, trousers, and footwear while you browse.
+              Save jackets, hoodies, tailored shirts, and pants while you browse.
             </p>
             <button
               type="button"

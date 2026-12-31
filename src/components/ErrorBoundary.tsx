@@ -28,7 +28,7 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="min-h-screen bg-[#000000] text-white flex items-center justify-center p-6">
           <div className="max-w-lg w-full bg-[#141414] border border-white/15 p-8 space-y-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">SO Store</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">SO STORE</p>
             <h1 className="font-display text-3xl font-medium">Something went wrong</h1>
             <p className="text-sm text-[#A3A3A3] leading-relaxed">
               We encountered an issue rendering this view. Please refresh the page or return to the homepage.

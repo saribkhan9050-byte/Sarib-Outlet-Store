@@ -36,7 +36,7 @@ export const SearchModal: React.FC = () => {
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search sweaters, hoodies, poplin shirts, cashmere, Chelsea boots..."
+              placeholder="Search jackets, hoodies, poplin shirts, pants..."
               className="flex-1 bg-transparent text-base sm:text-lg text-white placeholder:text-[#737373] focus:outline-none"
             />
             <button
@@ -68,7 +68,7 @@ export const SearchModal: React.FC = () => {
 
           {results.length === 0 ? (
             <p className="py-8 text-sm text-[#A3A3A3]">
-              No pieces matched &ldquo;{query}&rdquo;. Try searching for cashmere, hoodie, poplin, trousers, or boots.
+              No pieces matched &ldquo;{query}&rdquo;. Try searching for jacket, hoodie, poplin, or pants.
             </p>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-h-[60vh] overflow-y-auto pb-2">

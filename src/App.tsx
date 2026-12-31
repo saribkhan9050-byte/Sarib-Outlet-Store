@@ -24,32 +24,32 @@ function AppRouter() {
 
   // Dynamic SEO Title & Meta Description per route
   useEffect(() => {
-    let pageTitle = 'SO Store — Modern Luxury Fashion & Footwear';
+    let pageTitle = 'SO STORE — Modern Luxury Fashion';
     let pageDesc =
-      'Contemporary luxury fashion house offering refined sweaters, hoodies, tailored shirts, pants, trousers, and handcrafted footwear across Pakistan.';
+      'Contemporary luxury fashion house offering refined jackets, hoodies, tailored shirts, and pants across Pakistan.';
 
     if (cleanPath === '/shop') {
-      pageTitle = 'Shop All | SO Store';
+      pageTitle = 'Shop All | SO STORE';
     } else if (cleanPath === '/new-arrivals') {
-      pageTitle = 'New Arrivals | SO Store';
+      pageTitle = 'New Arrivals | SO STORE';
     } else if (cleanPath.startsWith('/category/')) {
       const slug = cleanPath.replace('/category/', '');
       const cat = categories.find((c) => c.slug === slug);
       if (cat) {
-        pageTitle = `${cat.name} | SO Store`;
+        pageTitle = `${cat.name} | SO STORE`;
         pageDesc = cat.description;
       }
     } else if (cleanPath.startsWith('/product/')) {
       const slug = cleanPath.replace('/product/', '');
       const prod = products.find((p) => p.slug === slug);
       if (prod) {
-        pageTitle = `${prod.name} | SO Store`;
+        pageTitle = `${prod.name} | SO STORE`;
         pageDesc = prod.description;
       }
     } else if (cleanPath === '/checkout') {
-      pageTitle = 'Checkout | SO Store';
+      pageTitle = 'Checkout | SO STORE';
     } else if (cleanPath === '/admin') {
-      pageTitle = 'Admin Dashboard | SO Store';
+      pageTitle = 'Admin Dashboard | SO STORE';
     }
 
     document.title = pageTitle;

@@ -38,27 +38,27 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({mode, categorySlug}) =>
       return {
         kicker: 'All-Season Collection 2026',
         title: 'New Arrivals',
-        desc: 'Freshly tailored silhouettes, heavyweight fleece, and hand-lasted leather footwear.',
+        desc: 'Freshly tailored jackets, heavyweight hoodies, crisp shirts, and refined pants.',
       };
     }
     if (mode === 'men') {
       return {
         kicker: 'Menswear Studio',
         title: 'Men’s Collection',
-        desc: 'Sharp pleated trousers, Egyptian cotton shirts, heavyweight hoodies, and Chelsea boots.',
+        desc: 'Tailored jackets, heavyweight hoodies, Egyptian cotton shirts, and refined pants.',
       };
     }
     if (mode === 'collections') {
       return {
         kicker: 'All Editions',
         title: 'Seasonal Collections',
-        desc: 'Explore every SO Store seasonal release.',
+        desc: 'Explore every SO STORE seasonal release.',
       };
     }
     return {
       kicker: 'Complete Catalog',
       title: 'Shop All',
-      desc: 'Contemporary luxury garments and footwear delivered across Pakistan.',
+      desc: 'Contemporary luxury garments delivered across Pakistan.',
     };
   }, [mode, activeCategoryObj]);
 
@@ -264,7 +264,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({mode, categorySlug}) =>
           onChange={(e) => setSelectedBrand(e.target.value)}
           className="w-full bg-[#141414] text-white border border-white/20 px-3 py-2 text-sm focus:outline-none focus:border-white"
         >
-          <option value="all">All SO Store Lines</option>
+          <option value="all">All SO STORE Lines</option>
           {allBrands.map((b) => (
             <option key={b} value={b}>
               {b}

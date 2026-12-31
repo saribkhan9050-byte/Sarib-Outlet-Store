@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 import {Mail, MessageCircle, Phone} from 'lucide-react';
 import {useStore} from '../context/StoreContext';
-import {IMG_SHIRTS} from '../data/seedCatalog';
 import {SafeImage} from '../components/SafeImage';
 import {toWhatsAppDigits} from '../utils/format';
 
@@ -16,7 +15,7 @@ export const AboutPage: React.FC = () => {
               Our Story
             </h1>
             <div className="space-y-4 text-sm sm:text-base text-white/75 leading-relaxed">
-              <p>Welcome to Sarib Outlet Store, where quality meets style.</p>
+              <p>Welcome to SO STORE, where quality meets style.</p>
               <p>
                 Rooted in the rich textile heritage of Faisalabad, Pakistan, we believe that great clothing starts with great quality. Our products are carefully crafted with attention to fabric quality, comfort, and detail.
               </p>
@@ -24,7 +23,7 @@ export const AboutPage: React.FC = () => {
                 Faisalabad, known as the textile hub of Pakistan, is at the heart of our clothing journey. We bring you quality clothing inspired by our local manufacturing heritage and designed to meet modern fashion standards.
               </p>
               <p>
-                From stylish hoodies and sweaters to shirts, trousers, pants, and shoes, our goal is to make premium fashion accessible to everyone.
+                From stylish hoodies and jackets to shirts and pants, our goal is to make premium fashion accessible to everyone.
               </p>
             </div>
             <button
@@ -48,7 +47,7 @@ export const AboutPage: React.FC = () => {
                 controlsList="nodownload noplaybackrate nofullscreen noremoteplayback"
                 preload="auto"
                 onContextMenu={(e) => e.preventDefault()}
-                aria-label="Sarib Outlet Store garment craftsmanship video"
+                aria-label="SO STORE garment craftsmanship video"
                 className="w-full h-full object-contain bg-[#000000] pointer-events-none select-none"
               />
             </div>
@@ -72,8 +71,12 @@ export const AboutPage: React.FC = () => {
       </section>
 
       <section className="max-w-[1200px] mx-auto px-4 sm:px-8 pb-20">
-        <div className="aspect-[16/7] overflow-hidden bg-[#141414] border border-white/10">
-          <SafeImage src={IMG_SHIRTS} alt="SO Store Shirting Craftsmanship" className="w-full h-full object-cover" />
+        <div className="max-w-xl mx-auto aspect-[3/4] overflow-hidden bg-[#141414] border border-white/10">
+          <SafeImage
+            src="/assets/aistudio/658018195588409440_9c2a7973.jpg"
+            alt="If you cant stop thinking about it, buy it."
+            className="w-full h-full object-cover object-center"
+          />
         </div>
       </section>
     </main>
@@ -241,7 +244,7 @@ export const PolicyPage: React.FC<{type: 'privacy' | 'returns' | 'terms'}> = ({t
       sections: [
         {
           h: 'Information We Collect',
-          p: 'SO Store collects only the contact, delivery address, and order details necessary to fulfill your purchases across Pakistan and maintain your saved account preferences.',
+          p: 'SO STORE collects only the contact, delivery address, and order details necessary to fulfill your purchases across Pakistan and maintain your saved account preferences.',
         },
         {
           h: 'Security & Isolation',
@@ -259,11 +262,11 @@ export const PolicyPage: React.FC<{type: 'privacy' | 'returns' | 'terms'}> = ({t
       sections: [
         {
           h: '14-Day Seamless Exchange',
-          p: 'Unworn garments and footwear in original packaging with intact tags may be exchanged or returned within 14 calendar days of delivery anywhere in Pakistan.',
+          p: 'Unworn garments in original packaging with intact tags may be exchanged or returned within 14 calendar days of delivery anywhere in Pakistan.',
         },
         {
           h: 'Doorstep Courier Pickup',
-          p: 'Message us via WhatsApp Contact with your Order Number (KZR-...) to schedule an express size exchange pickup across Pakistan.',
+          p: 'Message us via WhatsApp Contact with your Order Number (SOS-...) to schedule an express size exchange pickup across Pakistan.',
         },
         {
           h: 'Refund Processing',
@@ -277,7 +280,7 @@ export const PolicyPage: React.FC<{type: 'privacy' | 'returns' | 'terms'}> = ({t
       sections: [
         {
           h: 'Pricing & Currency',
-          p: 'All prices displayed on SO Store are quoted in Pakistani Rupees (PKR) inclusive of applicable taxes. Shipping charges are calculated transparently at checkout.',
+          p: 'All prices displayed on SO STORE are quoted in Pakistani Rupees (PKR) inclusive of applicable taxes. Shipping charges are calculated transparently at checkout.',
         },
         {
           h: 'Order Fulfillment',
@@ -285,7 +288,7 @@ export const PolicyPage: React.FC<{type: 'privacy' | 'returns' | 'terms'}> = ({t
         },
         {
           h: 'Intellectual Property',
-          p: 'All editorial photography, garment patterns, and SO Store brand marks remain the exclusive property of SO Store.',
+          p: 'All editorial photography, garment patterns, and SO STORE brand marks remain the exclusive property of SO STORE.',
         },
       ],
     },

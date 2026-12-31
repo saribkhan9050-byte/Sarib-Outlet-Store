@@ -33,7 +33,7 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#000000] text-white border-b border-white/15">
+    <header className="sticky top-0 z-40 bg-[#000000] text-white border-b border-[#D9D9D9]/20">
       {/* Slim Dismissible Announcement Bar (<= 36px) */}
       {!bannerDismissed && (
         <div className="bg-[#121212] text-white/85 border-b border-white/10 px-4 h-8 flex items-center justify-between text-[11px] tracking-[0.12em] font-[Arial]">
@@ -75,13 +75,13 @@ export const Header: React.FC = () => {
           >
             <span className="h-12 w-12 sm:h-14 sm:w-14 overflow-hidden bg-[#000000] shrink-0 flex items-center justify-center">
               <img
-                src="/assets/aistudio/WhatsApp_Image_2026-12-04_at_6.33.50_AM_c500153e.jpeg"
-                alt="SO Store"
-                className="w-full h-full object-cover scale-[1.35]"
+                src="/assets/aistudio/2_9b6d70ca.png"
+                alt="SO STORE"
+                className="w-full h-full object-contain"
               />
             </span>
             <span className="font-display text-lg sm:text-xl font-medium tracking-[0.14em] text-white hidden sm:inline">
-              SO Store
+              SO STORE
             </span>
           </button>
         </div>
@@ -191,13 +191,13 @@ export const Header: React.FC = () => {
                 <span className="inline-flex items-center gap-2.5">
                   <span className="h-12 w-12 overflow-hidden bg-[#000000] shrink-0 flex items-center justify-center">
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-12-04_at_6.33.50_AM_c500153e.jpeg"
-                      alt="SO Store"
-                      className="w-full h-full object-cover scale-[1.35]"
+                      src="/assets/aistudio/2_9b6d70ca.png"
+                      alt="SO STORE"
+                      className="w-full h-full object-contain"
                     />
                   </span>
                   <span className="font-display text-lg font-medium tracking-[0.14em] text-white">
-                    SO Store
+                    SO STORE
                   </span>
                 </span>
                 <button
@@ -214,12 +214,10 @@ export const Header: React.FC = () => {
                   {label: 'Home', path: '/'},
                   {label: 'Shop All', path: '/shop'},
                   {label: 'New Arrivals', path: '/new-arrivals'},
-                  {label: 'Sweaters', path: '/category/sweaters'},
+                  {label: 'Jackets', path: '/category/jackets'},
                   {label: 'Hoodies', path: '/category/hoodies'},
                   {label: 'Shirts', path: '/category/shirts'},
                   {label: 'Pants', path: '/category/pants'},
-                  {label: 'Trousers', path: '/category/trousers'},
-                  {label: 'Shoes', path: '/category/shoes'},
                   {label: 'Men', path: '/men'},
                   {label: 'Collections', path: '/collections'},
                   {label: 'About Us', path: '/about'},

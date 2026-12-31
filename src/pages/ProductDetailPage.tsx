@@ -98,7 +98,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({slug}) => {
 
   const finalPrice = getDiscountedPrice(product.pricePkr, product.discountPercent);
   const isWishlisted = wishlistIds.includes(product.id);
-  const isFootwear = product.categorySlug === 'shoes';
 
   // Build 4 angles: Primary Studio, Detail Texture Zoom, Secondary Lookbook, Technical Silhouette Spec
   const primaryImg = product.images[0] || '';
@@ -184,36 +183,20 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({slug}) => {
               <div className="w-full h-full flex flex-col items-center justify-center p-10 bg-[#141414] text-white">
                 <svg viewBox="0 0 280 280" className="w-64 h-64 text-white" fill="none">
                   <rect x="20" y="20" width="240" height="240" stroke="#A3A3A3" strokeDasharray="4 4" strokeWidth="1" />
-                  {isFootwear ? (
-                    <>
-                      <path
-                        d="M55 185C65 185 95 188 135 188C178 188 215 182 224 170C228 164 222 152 204 148C175 142 150 120 138 92L92 98C90 124 72 150 56 164C48 172 48 185 55 185Z"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      />
-                      <line x1="55" y1="205" x2="225" y2="205" stroke="#A3A3A3" strokeWidth="1" />
-                      <text x="140" y="222" textAnchor="middle" fill="#A3A3A3" fontSize="10" letterSpacing="2">
-                        BLAKE-STITCHED OUTSOLE · EU {product.sizes.join('-')}
-                      </text>
-                    </>
-                  ) : (
-                    <>
-                      <path
-                        d="M95 58L140 74L185 58L228 84L212 128L190 116V222H90V116L68 128L52 84L95 58Z"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinejoin="round"
-                      />
-                      <line x1="90" y1="145" x2="190" y2="145" stroke="#A3A3A3" strokeDasharray="3 3" strokeWidth="1" />
-                      <line x1="140" y1="74" x2="140" y2="222" stroke="#A3A3A3" strokeDasharray="3 3" strokeWidth="1" />
-                      <text x="140" y="244" textAnchor="middle" fill="#A3A3A3" fontSize="10" letterSpacing="2">
-                        ARCHITECTURAL TAILORED BLOCK · {product.sizes.join(' / ')}
-                      </text>
-                    </>
-                  )}
+                  <path
+                    d="M95 58L140 74L185 58L228 84L212 128L190 116V222H90V116L68 128L52 84L95 58Z"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinejoin="round"
+                  />
+                  <line x1="90" y1="145" x2="190" y2="145" stroke="#A3A3A3" strokeDasharray="3 3" strokeWidth="1" />
+                  <line x1="140" y1="74" x2="140" y2="222" stroke="#A3A3A3" strokeDasharray="3 3" strokeWidth="1" />
+                  <text x="140" y="244" textAnchor="middle" fill="#A3A3A3" fontSize="10" letterSpacing="2">
+                    ARCHITECTURAL TAILORED BLOCK · {product.sizes.join(' / ')}
+                  </text>
                 </svg>
                 <p className="text-xs uppercase tracking-[0.18em] text-[#A3A3A3] mt-4">
-                  SO Store Technical Specification
+                  SO STORE Technical Specification
                 </p>
               </div>
             )}
@@ -600,7 +583,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({slug}) => {
           <div className="bg-[#141414] text-white max-w-xl w-full p-6 sm:p-8 border border-white/20 shadow-2xl space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-white/15">
               <h2 className="font-display text-2xl font-medium">
-                {isFootwear ? 'Footwear Size Guide (EU / UK)' : 'Garment Size Guide (Inches)'}
+                Garment Size Guide (Inches)
               </h2>
               <button
                 type="button"
@@ -611,60 +594,31 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({slug}) => {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            {isFootwear ? (
-              <table className="w-full text-sm text-left tabular-nums">
-                <thead className="border-b border-white/15 text-xs uppercase text-[#A3A3A3]">
-                  <tr>
-                    <th className="py-2">EU Size</th>
-                    <th className="py-2">UK Size</th>
-                    <th className="py-2">Foot Length (cm)</th>
+            <table className="w-full text-sm text-left tabular-nums">
+              <thead className="border-b border-white/15 text-xs uppercase text-[#A3A3A3]">
+                <tr>
+                  <th className="py-2">Size</th>
+                  <th className="py-2">Chest (in)</th>
+                  <th className="py-2">Waist (in)</th>
+                  <th className="py-2">Shoulder (in)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {[
+                  ['S / 28-30', '38–40', '28–30', '17.5'],
+                  ['M / 32', '40–42', '31–32', '18.2'],
+                  ['L / 34', '42–44', '33–34', '19.0'],
+                  ['XL / 36', '44–46', '35–36', '19.8'],
+                ].map(([s, c, w, sh]) => (
+                  <tr key={s}>
+                    <td className="py-2.5 font-medium">{s}</td>
+                    <td className="py-2.5 text-[#D4D4D4]">{c}</td>
+                    <td className="py-2.5 text-[#D4D4D4]">{w}</td>
+                    <td className="py-2.5 text-[#D4D4D4]">{sh}</td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-white/10">
-                  {[
-                    ['39', '5.5', '24.8'],
-                    ['40', '6.5', '25.5'],
-                    ['41', '7.5', '26.2'],
-                    ['42', '8.0', '26.8'],
-                    ['43', '9.0', '27.5'],
-                    ['44', '10.0', '28.2'],
-                    ['45', '11.0', '29.0'],
-                  ].map(([eu, uk, cm]) => (
-                    <tr key={eu}>
-                      <td className="py-2.5 font-medium">{eu}</td>
-                      <td className="py-2.5 text-[#D4D4D4]">{uk}</td>
-                      <td className="py-2.5 text-[#D4D4D4]">{cm} cm</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <table className="w-full text-sm text-left tabular-nums">
-                <thead className="border-b border-white/15 text-xs uppercase text-[#A3A3A3]">
-                  <tr>
-                    <th className="py-2">Size</th>
-                    <th className="py-2">Chest (in)</th>
-                    <th className="py-2">Waist (in)</th>
-                    <th className="py-2">Shoulder (in)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/10">
-                  {[
-                    ['S / 28-30', '38–40', '28–30', '17.5'],
-                    ['M / 32', '40–42', '31–32', '18.2'],
-                    ['L / 34', '42–44', '33–34', '19.0'],
-                    ['XL / 36', '44–46', '35–36', '19.8'],
-                  ].map(([s, c, w, sh]) => (
-                    <tr key={s}>
-                      <td className="py-2.5 font-medium">{s}</td>
-                      <td className="py-2.5 text-[#D4D4D4]">{c}</td>
-                      <td className="py-2.5 text-[#D4D4D4]">{w}</td>
-                      <td className="py-2.5 text-[#D4D4D4]">{sh}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       )}

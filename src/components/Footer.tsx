@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#000000] text-white border-t border-white/15">
+    <footer className="bg-[#000000] text-white border-t border-[#D9D9D9]/20">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
         {/* Brand & Newsletter */}
         <div className="lg:col-span-5 space-y-5">
@@ -33,17 +33,17 @@ export const Footer: React.FC = () => {
           >
             <span className="h-20 w-20 sm:h-24 sm:w-24 overflow-hidden bg-[#000000] shrink-0 flex items-center justify-center">
               <img
-                src="/assets/aistudio/WhatsApp_Image_2026-12-04_at_6.33.50_AM_c500153e.jpeg"
-                alt="SO Store Logo"
-                className="w-full h-full object-cover scale-[1.32]"
+                src="/assets/aistudio/2_9b6d70ca.png"
+                alt="SO STORE Logo"
+                className="w-full h-full object-contain"
               />
             </span>
             <span className="font-display text-2xl sm:text-3xl font-semibold tracking-[0.18em] leading-none text-white">
-              SO Store
+              SO STORE
             </span>
           </button>
           <p className="text-sm text-white/70 max-w-md leading-relaxed">
-            Contemporary luxury wardrobe and footwear crafted for timeless silhouettes. Dispatched nationwide across Pakistan with Cash on Delivery and white-glove atelier care.
+            Contemporary luxury wardrobe crafted for timeless silhouettes. Dispatched nationwide across Pakistan with Cash on Delivery and white-glove atelier care.
           </p>
           <form onSubmit={(e) => void handleSubscribe(e)} className="pt-2 max-w-md">
             <label htmlFor="newsletter-email" className="block text-xs uppercase tracking-[0.16em] text-[#A3A3A3] mb-2">
@@ -171,10 +171,10 @@ export const Footer: React.FC = () => {
 
       <div className="border-t border-white/10">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
-          <span>&copy; {new Date().getFullYear()} SO Store. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} SO STORE. All rights reserved.</span>
           <div className="flex items-center gap-4">
             <a
-              href="https://www.instagram.com/k_a_z_a_r_outlet?evlk=MWV1Ymk5dm95d2dvcw=="
+              href="https://www.instagram.com/so_store"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-white transition-colors"

@@ -127,7 +127,7 @@ export const CheckoutPage: React.FC = () => {
     const waDigits = toWhatsAppDigits(storeSettings.whatsappNumber);
     const secondaryWa = (storeSettings.secondaryWhatsappNumber || '').trim();
     const waMessage = encodeURIComponent(
-      `Assalam-o-Alaikum SO Store! I just placed order ${confirmedOrder.orderNumber} (${formatPkr(
+      `Assalam-o-Alaikum SO STORE! I just placed order ${confirmedOrder.orderNumber} (${formatPkr(
         confirmedOrder.totalPkr,
       )}) for delivery to ${confirmedOrder.city} (${confirmedOrder.paymentMethod}${
         confirmedOrder.paymentMethod === 'Online Payment' && confirmedOrder.onlineChannel
@@ -473,7 +473,7 @@ export const CheckoutPage: React.FC = () => {
                     ) : (
                       <>
                         <p className="font-semibold text-white">
-                          {onlineChannel} Account: {storeSettings.whatsappNumber} (SO Store)
+                          {onlineChannel} Account: {storeSettings.whatsappNumber} (SO STORE)
                         </p>
                         <p>
                           Transfer {formatPkr(totalPkr)} to our {onlineChannel} wallet above and enter the Transaction ID below (or share the screenshot via WhatsApp at {storeSettings.whatsappNumber}

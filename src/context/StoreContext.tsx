@@ -223,6 +223,7 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
             'gender' in r ||
             r.categorySlug?.startsWith('women-') ||
             r.categorySlug?.startsWith('men-') ||
+            r.categorySlug === 'sweaters' ||
             String(r.brand || '').toUpperCase().includes('KAZAR'),
         );
         setCatalogSeededInFirestore(rows.length > 0 && !hasLegacyDocs);
@@ -259,11 +260,15 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
               'secondaryWhatsappNumber' in data
                 ? data.secondaryWhatsappNumber || ''
                 : DEFAULT_STORE_SETTINGS.secondaryWhatsappNumber,
-            announcementText: (data.announcementText || '').replace(/SARIB Outlet Store/gi, 'SO Store'),
+            announcementText: (data.announcementText || '')
+              .replace(/KAZAR/gi, 'SO STORE')
+              .replace(/Sarib Outlet Store/gi, 'SO STORE')
+              .replace(/SO Store/g, 'SO STORE'),
             promoOfferText: (data.promoOfferText || '')
               .replace(/KAZAR15/gi, 'SARIB15')
-              .replace(/KAZAR/gi, 'SO Store')
-              .replace(/SARIB Outlet Store/gi, 'SO Store')
+              .replace(/KAZAR/gi, 'SO STORE')
+              .replace(/Sarib Outlet Store/gi, 'SO STORE')
+              .replace(/SO Store/g, 'SO STORE')
               .replace(/Winter Archive/gi, 'All-Season Collection'),
             bankTransferDetails: (data.bankTransferDetails || '')
               .replace(' · Branch: Gulberg III, Lahore', '')
@@ -329,7 +334,7 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
           if (!accountSnap.exists()) {
             const newAccount = {
               uid: fbUser.uid,
-              displayName: fbUser.displayName || fbUser.email?.split('@')[0] || 'SO Store Client',
+              displayName: fbUser.displayName || fbUser.email?.split('@')[0] || 'SO STORE Client',
               wishlist: guestWishlist.slice(0, 60),
               createdAt: serverTimestamp(),
               updatedAt: serverTimestamp(),
@@ -521,11 +526,20 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
     if (url.includes('cat_pants_trousers_1796317012222.jpg')) {
       return '/src/assets/images/cat_mens_pants_trousers_1796317890767.jpg';
     }
+    if (
+      url.includes('cat_sweaters_knitwear_1796317011004.jpg') ||
+      url.includes('cat_jackets_editorial_1798436097141.jpg')
+    ) {
+      return '/assets/aistudio/Men_s___Boys_Jackets_2026___Trendy_Winter___Fall_Outerwear___Casual_Style_Inspo_73647a57.jpg';
+    }
+    if (url.includes('cat_hoodies_street_1796317011053.jpg')) {
+      return '/assets/aistudio/Men_s_Casual_Slogan_Print_Letter_Patched_Back_Hoodie_Sweatshirt__Autumn_Winter_Halloween_Party__Fall__College__Campus__Daily_Wear__Holiday_21211c28.jpg';
+    }
     return url;
   };
 
   const replaceLegacyBrand = (brand: string) => {
-    return /kazar|sarib outlet store/i.test(brand) ? 'SO Store' : brand;
+    return /kazar|so store|sarib outlet store/i.test(brand) ? 'SO STORE' : brand;
   };
 
   const categories = useMemo(() => {
@@ -533,9 +547,45 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
       (c) => 'gender' in c || c.slug.startsWith('women-') || c.slug.startsWith('men-'),
     );
     const source = fsCategories.length > 0 && !hasSplitDocs ? fsCategories : INITIAL_CATEGORIES;
-    return source
-      .filter((c) => c.isActive)
-      .map((c) => ({...c, imageUrl: replaceLegacyImg(c.imageUrl)}))
+    const jacketCategory = INITIAL_CATEGORIES.find((c) => c.slug === 'jackets')!;
+    const mapped = source
+      .filter(
+        (c) =>
+          c.isActive &&
+          c.id !== 'cat-trousers' &&
+          c.id !== 'cat-shoes' &&
+          c.slug !== 'trousers' &&
+          c.slug !== 'shoes' &&
+          c.name.toLowerCase() !== 'trousers' &&
+          c.name.toLowerCase() !== 'shoes',
+      )
+      .map((c) => {
+        if (c.id === 'cat-sweaters' || c.slug === 'sweaters' || c.name.toLowerCase() === 'sweaters') {
+          return {...jacketCategory, displayOrder: c.displayOrder};
+        }
+        if (c.id === 'cat-pants' || c.slug === 'pants') {
+          return {
+            ...c,
+            imageUrl: '/assets/aistudio/Men_loose_fit__brown_lycra_blend_trouser_26ae8e57.jpg',
+            imagePosition: 'center 55%',
+          };
+        }
+        if (c.id === 'cat-hoodies' || c.slug === 'hoodies') {
+          return {
+            ...c,
+            imageUrl: '/assets/aistudio/Men_s_Casual_Slogan_Print_Letter_Patched_Back_Hoodie_Sweatshirt__Autumn_Winter_Halloween_Party__Fall__College__Campus__Daily_Wear__Holiday_21211c28.jpg',
+            imagePosition: 'center center',
+          };
+        }
+        return {...c, imageUrl: replaceLegacyImg(c.imageUrl)};
+      });
+    const seen = new Set<string>();
+    return mapped
+      .filter((c) => {
+        if (seen.has(c.slug)) return false;
+        seen.add(c.slug);
+        return true;
+      })
       .sort((a, b) => a.displayOrder - b.displayOrder);
   }, [fsCategories]);
 
@@ -544,13 +594,32 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
       (p) => 'gender' in p || p.categorySlug.startsWith('women-') || p.categorySlug.startsWith('men-'),
     );
     const source = fsProducts.length > 0 && !hasSplitDocs ? fsProducts : INITIAL_PRODUCTS;
-    return source
-      .filter((p) => p.isActive)
+    const hasLegacySweaters = source.some(
+      (p) => p.categorySlug === 'sweaters' || p.id.startsWith('kzr-sw-'),
+    );
+    const jacketSeeds = INITIAL_PRODUCTS.filter((p) => p.categorySlug === 'jackets');
+    const filtered = source
+      .filter(
+        (p) =>
+          p.isActive &&
+          p.categorySlug !== 'sweaters' &&
+          p.categorySlug !== 'trousers' &&
+          p.categorySlug !== 'shoes' &&
+          !p.id.startsWith('kzr-sw-') &&
+          !p.id.startsWith('kzr-tr-') &&
+          !p.id.startsWith('kzr-fw-'),
+      )
       .map((p) => ({
         ...p,
         brand: replaceLegacyBrand(p.brand),
         images: p.images.map(replaceLegacyImg),
       }));
+    if (hasLegacySweaters) {
+      const existingIds = new Set(filtered.map((p) => p.id));
+      const missingJackets = jacketSeeds.filter((p) => !existingIds.has(p.id));
+      return [...missingJackets, ...filtered];
+    }
+    return filtered;
   }, [fsProducts]);
 
   const reviews = useMemo(() => {
@@ -564,7 +633,7 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
   const loginWithGoogle = useCallback(async () => {
     try {
       await signInWithGoogle();
-      showToast('Signed in to your SO Store account.', 'success');
+      showToast('Signed in to your SO STORE account.', 'success');
     } catch (error) {
       showToast(error instanceof Error ? error.message : 'Sign-in cancelled.', 'error');
     }
@@ -861,7 +930,7 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
           email: clean.slice(0, 160),
           createdAt: serverTimestamp(),
         });
-        showToast('Subscribed to SO Store Private Archive updates.', 'success');
+        showToast('Subscribed to SO STORE Private Archive updates.', 'success');
       } catch (err) {
         handleFirestoreError(err, OperationType.CREATE, `newsletter/${id}`);
       }
@@ -883,7 +952,7 @@ export const StoreProvider: React.FC<{children: React.ReactNode}> = ({children})
           status: 'Open',
           createdAt: serverTimestamp(),
         });
-        showToast('Your message has been received by our Lahore concierge.', 'success');
+        showToast('Your message has been received by our Faisalabad concierge.', 'success');
       } catch (err) {
         handleFirestoreError(err, OperationType.CREATE, `inquiries/${id}`);
       }

@@ -102,7 +102,7 @@ export const AccountPage: React.FC = () => {
         <div className="max-w-md w-full bg-[#141414] border border-white/15 p-8 sm:p-10 text-center space-y-6">
           <UserIcon className="w-10 h-10 mx-auto text-[#D4D4D4]" strokeWidth={1.25} />
           <div className="space-y-2">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">SO Store Client Portal</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">SO STORE Client Portal</p>
             <h1 className="font-display text-4xl font-medium">Sign In or Create Account</h1>
             <p className="text-sm text-[#A3A3A3] leading-relaxed">
               Access your order history, saved Pakistani delivery addresses, and curated wishlist across devices.

@@ -45,7 +45,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
           {fallbackTitle || alt}
         </span>
         <span className="text-[11px] uppercase tracking-[0.18em] text-[#A3A3A3] mt-1">
-          SO Store
+          SO STORE
         </span>
       </div>
     );
